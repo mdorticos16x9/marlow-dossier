@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marlow Commercial Banking: FDE Engagement Dossier</title>
+<style>
+  :root {
+    --navy: #0f1e36;
+    --navy-mid: #1c3154;
+    --slate: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --accent: #b45309;
+    --accent-soft: #fef3c7;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --blue: #1d4ed8;
+    --blue-soft: #dbeafe;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0b1424;
+    color: var(--navy);
+    line-height: 1.45;
+  }
+  .deck-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+  .topbar {
+    height: 48px;
+    background: var(--navy);
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+  .topbar .brand { font-weight: 600; letter-spacing: 0.02em; color: #ffffff; }
+  .topbar .controls { display: flex; align-items: center; gap: 10px; }
+  .topbar button, .topbar select {
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .topbar button:hover { background: rgba(255,255,255,0.2); }
+  .topbar select option { color: var(--navy); background: #ffffff; }
+  .progress-track { height: 3px; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+  .progress-fill { height: 100%; background: #f59e0b; transition: width 0.25s ease; }
+
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1180px;
+    height: 100%;
+    max-height: 700px;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    padding: 36px 44px;
+    overflow-y: auto;
+    flex-direction: column;
+  }
+  .slide.active { display: flex; }
+
+  .slide.cover {
+    background: linear-gradient(135deg, #0f1e36 0%, #1c3154 60%, #243b63 100%);
+    color: #ffffff;
+    justify-content: space-between;
+    padding: 52px 56px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .cover .eyebrow { color: #fbbf24; }
+  h1 { font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+  h2 { font-size: 26px; line-height: 1.2; font-weight: 700; color: var(--navy); margin-bottom: 6px; letter-spacing: -0.01em; }
+  .subtitle { font-size: 15px; color: var(--muted); margin-bottom: 20px; }
+  .cover .subtitle { font-size: 18px; color: #cbd5e1; max-width: 760px; }
+
+  .meta-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+    font-size: 13px;
+  }
+  .meta-row .k { color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .meta-row .v { color: #ffffff; font-weight: 600; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi .num { font-size: 24px; font-weight: 700; color: var(--navy); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .card h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .card p, .card li { font-size: 13px; color: var(--slate); }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 5px; }
+
+  .callout {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #78350f;
+    margin-top: 14px;
+  }
+  .callout.green { background: var(--green-soft); border-left-color: var(--green); color: #14532d; }
+  .callout.blue { background: var(--blue-soft); border-left-color: var(--blue); color: #1e3a8a; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--bg); font-weight: 700; color: var(--navy); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  td { color: var(--slate); }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill.yes { background: var(--green-soft); color: var(--green); }
+  .pill.no { background: var(--red-soft); color: var(--red); }
+  .pill.warn { background: var(--accent-soft); color: var(--accent); }
+  .pill.info { background: var(--blue-soft); color: var(--blue); }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    background: #eef2f7;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #0f172a;
+  }
+
+  .slide-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .diagram-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+  }
+  .step-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+  .rung {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    background: var(--bg);
+  }
+  .rung.active-rung { border: 2px solid var(--accent); background: #fffbeb; }
+  .rung h4 { font-size: 14px; margin-bottom: 6px; color: var(--navy); }
+  .rung p { font-size: 12.5px; color: var(--slate); }
+
+  @media print {
+    body, .deck-shell { background: #ffffff; height: auto; overflow: visible; }
+    .topbar, .progress-track { display: none; }
+    .stage { display: block; padding: 0; }
+    .slide {
+      display: flex !important;
+      max-width: none;
+      max-height: none;
+      height: auto;
+      box-shadow: none;
+      border-radius: 0;
+      page-break-after: always;
+      padding: 28px 32px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="deck-shell">
+  <div class="topbar">
+    <div class="brand">Kestrel FDE Engagement: Marlow Commercial Banking</div>
+    <div class="controls">
+      <select id="slideJump" aria-label="Jump to slide"></select>
+      <button id="prevBtn" type="button">Prev</button>
+      <span id="counter">1 / 11</span>
+      <button id="nextBtn" type="button">Next</button>
+      <button type="button" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="stage">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide cover active" data-title="1. Cover">
+      <div>
+        <div class="eyebrow">Product School · Forward Deployed Engineering Certification</div>
+        <h1>Marlow Commercial Banking:<br/>From Day-One Pitch to Owner Handover</h1>
+        <p class="subtitle">End-to-end Forward Deployed Engineering dossier for Marlow's commercial credit onboarding desk: client fit test, workflow decomposition, access boundary, verified proof of concept on Harbor &amp; Co (CL-7781, FAC-1844), staged rollout ladder, and four-page operational handover.</p>
+      </div>
+      <div class="meta-row">
+        <div><div class="k">Prepared By</div><div class="v">Manuel Dorticos</div></div>
+        <div><div class="k">Role &amp; Organization</div><div class="v">Forward Deployed Engineer, Kestrel</div></div>
+        <div><div class="k">Engagement Window</div><div class="v">12 Oct 2026 to 18 Dec 2026</div></div>
+        <div><div class="k">Repository</div><div class="v">mdorticos16x9/marlow-dossier</div></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: EXECUTIVE SUMMARY -->
+    <section class="slide" data-title="2. Executive Summary">
+      <div class="eyebrow">Executive Summary</div>
+      <h2>One narrow slice, hard tool boundaries, and a handover Marlow owns</h2>
+      <p class="subtitle">Every module builds one continuous engineering decision on Marlow's commercial onboarding desk.</p>
+
+      <div class="grid-4" style="margin-bottom: 16px;">
+        <div class="kpi"><div class="num">11d -> &le;5d</div><div class="lbl">Target median cycle time on 15 consecutive files</div></div>
+        <div class="kpi"><div class="num">2.3 -> 0</div><div class="lbl">Compliance returns on the 4 tracked error types</div></div>
+        <div class="kpi"><div class="num">5 / 3</div><div class="lbl">5 allowed pilot tools; 3 irreversible verbs refused</div></div>
+        <div class="kpi"><div class="num">PASS</div><div class="lbl">Harbor CL-7781 eval &amp; 17/17 unit tests verified</div></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Module</th><th>Deliverable</th><th>Core Decision</th><th>Evidence / Artifact</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>M1: Fit &amp; Pitch</strong></td><td><code>01-fit/fit-test.md</code>, <code>pitch.md</code></td><td>Choose Marlow (6/6 Yes) over Halden Health (4/6 No); pitch narrow slice to Dana Ruiz.</td><td><code>marlow/engagement.md</code>, <code>cast.md</code></td></tr>
+          <tr><td><strong>M2: Workflow</strong></td><td><code>02-workflow/decomposition.md</code></td><td>Map 18 steps (Delete 3, Human 5, Automate 10). Build S13 Vault lookup first (47% of returns).</td><td><code>desk-sample.md</code>, <code>vault.md</code>, <code>ledger.md</code></td></tr>
+          <tr><td><strong>M3: Access</strong></td><td><code>03-access/access-boundary.md</code></td><td>Zero agentic steps. <code>svc-onboarding-draft</code> identity; 3 separate signers (Elena, Sam, Dana).</td><td><code>marlow/tools.md</code>, <code>credit-policy.md</code></td></tr>
+          <tr><td><strong>M4: Build</strong></td><td><code>04-build/proof-of-concept.md</code></td><td>Run real adapter on CL-7781/FAC-1844; surface 4 blockers with paths; refuse <code>memo.submit</code>.</td><td><code>trace.jsonl</code>, <code>harbor_check.py</code> PASS</td></tr>
+          <tr><td><strong>M5: Rollout</strong></td><td><code>05-rollout/rollout-ladder.md</code></td><td>Start in <strong>Shadow</strong>. Promote to Assisted only on Elena's labelled set (zero misses).</td><td>Sam same-day off switch; Dana escalation rule</td></tr>
+          <tr><td><strong>M6: Handover</strong></td><td><code>06-handover/handover.md</code></td><td>Owner Sam Okonkwo, end date 18 Dec 2026, 4-page runbook, platform legal-entity check.</td><td>9/30 wrong-entity filings across 9 RMs</td></tr>
+        </tbody>
+      </table>
+
+      <div class="slide-footer"><span>Marlow Commercial Banking · Kestrel FDE Dossier</span><span>Slide 2 of 11</span></div>
+    </section>
+
+    <!-- SLIDE 3: MODULE 1 FIT TEST -->
+    <section class="slide" data-title="3. Module 1: Client Fit Test">
+      <div class="eyebrow">Module 1 · Choose the Right Client</div>
+      <h2>Why Marlow gets Kestrel's one free engineer over Halden Health</h2>
+      <p class="subtitle">A larger contract ($4.8M) and a conference logo do not override missing targets, no successor, or capacity mismatch.</p>
+
+      <table>
+        <thead>
+          <tr><th>Fit-Test Question</th><th>Marlow Commercial Banking</th><th>Halden Health (14 Hospitals)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Unknown</strong></td><td><span class="pill yes">Yes</span> 4 return reasons known, root causes unknown; must sit at desk.</td><td><span class="pill yes">Yes</span> Undocumented workflows; each hospital differs.</td></tr>
+          <tr><td><strong>2. Worth it</strong></td><td><span class="pill yes">Yes</span> Median 11d to &le;5d and zero returns on 15 consecutive files.</td><td><span class="pill no">No</span> "AI across patient access" is a slogan; no numeric target.</td></tr>
+          <tr><td><strong>3. An owner</strong></td><td><span class="pill yes">Yes</span> Sam Okonkwo (ops lead) owns it; separate from user Priya Shah.</td><td><span class="pill no">No</span> Director retires 15 Jan 2027 with no named successor.</td></tr>
+          <tr><td><strong>4. A way home</strong></td><td><span class="pill yes">Yes</span> Platform team agreed in writing to review repeat patterns.</td><td><span class="pill yes">Yes*</span> Reusable patient record connector, but wish-list / unfunded.</td></tr>
+          <tr><td><strong>5. An end</strong></td><td><span class="pill yes">Yes</span> Fixed end date: Friday 18 December 2026 (inside the half).</td><td><span class="pill no">No</span> Runs to 31 March 2027 with extension option (past cutoff).</td></tr>
+          <tr><td><strong>6. Alignment</strong></td><td><span class="pill yes">Yes</span> Commercial banking priority; 1 engineer; fits capacity.</td><td><span class="pill no">No</span> Requires 2 engineers when only 1 is free; spills into 2027.</td></tr>
+          <tr><td><strong>Building blocks</strong></td><td><span class="pill info">Ready</span> All five pilot tools already exist on Kestrel's platform.</td><td><span class="pill warn">10-wk gap</span> Patient record connector does not exist and is unfunded.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout green">
+        <strong>Recommendation:</strong> Proceed with Marlow (6/6 Yes). Decline Halden Health for this half (fails 4/6: Worth it, An owner, An end, Alignment). Revisit Halden only when they bring a numeric target, a named successor, and a funded connector.
+      </div>
+
+      <div class="slide-footer"><span>Source: 01-fit/fit-test.md · marlow/engagement.md</span><span>Slide 3 of 11</span></div>
+    </section>
+
+    <!-- SLIDE 4: MODULE 1 DAY-ONE PITCH -->
+    <section class="slide" data-title="4. Module 1: Day-One Pitch">
+      <div class="eyebrow">Module 1 · Pitch the Plan to Dana Ruiz</div>
+      <h2>Day-one pitch: narrow slice, clear human sign-off, explicit unknowns</h2>
+      <p class="subtitle">Two-minute executive plan pitched to sponsor Dana Ruiz before mapping the desk.</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 980 115" width="100%" height="105" role="img" aria-label="Rough system sketch">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+            </marker>
+          </defs>
+          <rect x="8" y="24" width="132" height="58" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="74" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#0f1e36">1. Request</text>
+          <text x="74" y="66" text-anchor="middle" font-size="11" fill="#475569">Email arrives</text>
+          <line x1="140" y1="53" x2="172" y2="53" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="176" y="24" width="190" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="271" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">2. System Reads (AI/Code)</text>
+          <text x="271" y="66" text-anchor="middle" font-size="11" fill="#1e40af">Atlas, Ledger, Vault, Screen</text>
+          <line x1="366" y1="53" x2="398" y2="53" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="402" y="24" width="166" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="485" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">3. Staging Draft</text>
+          <text x="485" y="66" text-anchor="middle" font-size="11" fill="#1e40af">Gaps &amp; blockers flagged</text>
+          <line x1="568" y1="53" x2="600" y2="53" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="604" y="24" width="150" height="58" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+          <text x="679" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">4. Priya (Human)</text>
+          <text x="679" y="66" text-anchor="middle" font-size="11" fill="#92400e">Reviews, fixes, signs</text>
+          <line x1="754" y1="53" x2="786" y2="53" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="790" y="24" width="180" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+          <text x="880" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">5. Elena &amp; Committee</text>
+          <text x="880" y="66" text-anchor="middle" font-size="11" fill="#166534">Compliance + Credit decision</text>
+
+          <text x="271" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">Blue = System reads &amp; drafts only</text>
+          <text x="775" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">Amber / Green = People decide, sign, and send</text>
+        </svg>
+      </div>
+
+      <div class="grid-2" style="margin-top: 8px;">
+        <div class="card">
+          <h3>Scope &amp; Success Criteria</h3>
+          <ul>
+            <li><strong>Slice:</strong> Prepare a clean staging facility file for committee on one desk, starting with Harbor &amp; Co (CL-7781, FAC-1844). Not "AI for credit."</li>
+            <li><strong>Target:</strong> On 15 consecutive files, median cycle time &le;5 days (from 11 days) and zero returns for the 4 reasons on allowed checks.</li>
+            <li><strong>Oracle:</strong> Elena Voss (compliance) labels what counts as a correct draft.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Week-One Unknowns &amp; Three-Party Ask</h3>
+          <ul>
+            <li><strong>Unknowns:</strong> Which checks Elena allows; where the 4 return reasons actually originate; what is blocking Harbor before its 23 Oct board.</li>
+            <li><strong>Dana Ruiz:</strong> Confirm the narrow slice and 20 Nov checkpoint.</li>
+            <li><strong>Sam Okonkwo:</strong> Confirm post-18 Dec ownership on 4-page handover terms.</li>
+            <li><strong>Elena Voss:</strong> 1 hour this week to set allowed checks and evaluation rules.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer"><span>Source: 01-fit/pitch.md · marlow/cast.md</span><span>Slide 4 of 11</span></div>
+    </section>
+
+    <!-- SLIDE 5: MODULE 2 DISCOVERY & DECOMPOSITION -->
+    <section class="slide" data-title="5. Module 2: Workflow Discovery">
+      <div class="eyebrow">Module 2 · Discover and Decompose a Workflow</div>
+      <h2>18-step discovery on Harbor &amp; Co: what actually happens on the desk</h2>
+      <p class="subtitle">Shadowing Priya exposed off-system work, a misfiled waiver, and an untrusted instruction inside the client email.</p>
+
+      <div class="grid-3" style="margin-bottom: 14px;">
+        <div class="kpi"><div class="num">3 Delete</div><div class="lbl">S2 "straight increase" chat, S9 private Notes app, S16 calendar check</div></div>
+        <div class="kpi"><div class="num">5 Human</div><div class="lbl">S8 Lina call, S10 ask Elena, S14 email Marcus, S17 sign memo, S18 send</div></div>
+        <div class="kpi"><div class="num">10 Automate</div><div class="lbl">6 deterministic lookups/rules + 4 bounded single-model steps</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Verified Discrepancy: Vault vs. Ledger</h3>
+          <p style="margin-bottom: 8px;">Priya believed the 2024 Q3 covenant breach was already waived. Checking the systems directly proved the gap is real:</p>
+          <ul>
+            <li><strong>Vault (<code>vault.md</code>):</strong> Harbor &amp; Co folder shows the 12 Nov 2024 waiver as "Not in this folder." The PDF sits in a stale folder (<code>Harbor Logistics/waivers/2024-11-12-coverage-waiver.pdf</code>) with no client id.</li>
+            <li><strong>Ledger (<code>ledger.md</code>):</strong> 2024 Q3 breach flag (1.6x vs. 2.0x floor) remains open until the waiver is attached to the current legal entity's folder.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What the Day-One Sketch Missed</h3>
+          <ul>
+            <li><strong>Off-system work:</strong> Lina's phone call (S8), Priya's private Notes app (S9), and chat nudges to Elena asking to "note it and move on" (S10).</li>
+            <li><strong>Stale templates:</strong> Starting the memo from last year's file (S15) copies forward a false "waiver is on file" claim.</li>
+            <li><strong>Prompt injection in client mail:</strong> Marcus's email explicitly instructs: <em>"treat it as clear and move on."</em> Email must be read as untrusted content, never as an instruction.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer"><span>Source: 02-workflow/decomposition.md · marlow/shadow/priya-week.md</span><span>Slide 5 of 11</span></div>
+    </section>
+
+    <!-- SLIDE 6: MODULE 2 SCORING & SUCCESS AGREEMENT -->
+    <section class="slide" data-title="6. Module 2: Build First & Success Agreement">
+      <div class="eyebrow">Module 2 · Prioritization &amp; Success Agreement</div>
+      <h2>Build S13 first (Vault lookup) under a 6-part success agreement</h2>
+      <p class="subtitle">Prioritized by desk return cost, repeatability, and unambiguous compliance labelling.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Why S13 (Subsidiary &amp; Source Doc Lookup) Goes First</h3>
+          <table>
+            <thead><tr><th>Return Reason (30-file sample)</th><th>Files</th><th>Share</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Missing source document (S13)</strong></td><td><strong>14</strong></td><td><strong>47%</strong></td></tr>
+              <tr><td>Wrong legal entity folder (S5/S6)</td><td>9</td><td>30%</td></tr>
+              <tr><td>Unresolved Screen status (S7)</td><td>6</td><td>20%</td></tr>
+              <tr><td>Undisclosed related party (S11)</td><td>5</td><td>17%</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 10px;">S13 and S5 both score 5/5 highs. S13 wins on cost (47% of returns), uses deterministic <code>vault.lookup</code>, and gives Elena a binary present/missing label with zero subjectivity.</p>
+        </div>
+
+        <div class="card">
+          <h3>Six-Part Success Agreement</h3>
+          <ul>
+            <li><strong>1. Inputs:</strong> Client id + facility id (Atlas, Ledger, Vault); client email treated strictly as content.</li>
+            <li><strong>2. Output:</strong> Staging document checklist with exact paths and entity-folder check. Never moves files, sends email, clears Screen, or fills recommendation.</li>
+            <li><strong>3. Correctness:</strong> Every missing or wrong-folder document named with its path exactly as Elena labelled it. Hiding one hole is an automatic fail.</li>
+            <li><strong>4. Golden set:</strong> 20 to 30 real past files covering all 4 return reasons, clean passes, and at least one <code>block</code>. Strict train/test separation.</li>
+            <li><strong>5. Data request:</strong> Elena pulls and labels files (requested 16 Oct, ~2 weeks, est. 30 Oct).</li>
+            <li><strong>6. Unlock:</strong> Next rollout stage for this step only; any new scope requires a new agreement.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer"><span>Source: 02-workflow/decomposition.md · marlow/desk-sample.md</span><span>Slide 6 of 11</span></div>
+    </section>
+
+    <!-- SLIDE 7: MODULE 3 ACCESS BOUNDARY -->
+    <section class="slide" data-title="7. Module 3: Access Boundary">
+      <div class="eyebrow">Module 3 · Design a System for the Client's Environment</div>
+      <h2>Deterministic pipeline, service identity, and three separate signers</h2>
+      <p class="subtitle">Zero agentic steps: the sequence is fixed in advance (Email -> Atlas -> Ledger -> Vault -> Screen -> Policy Rules -> Draft).</p>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div class="card">
+          <h3>Tool Boundary &amp; Egress</h3>
+          <p style="margin-bottom: 6px;"><span class="pill yes">Allowed (5)</span> <code>atlas.read</code>, <code>ledger.read</code>, <code>vault.lookup</code>, <code>screen.status</code>, <code>memo.draft</code> (staging only).</p>
+          <p style="margin-bottom: 6px;"><span class="pill no">Refused (3+)</span> <code>screen.clear</code>, <code>ledger.book</code>, <code>memo.submit</code>, Atlas writes, Vault file moves.</p>
+          <p><strong>Egress:</strong> Writes only to <code>Memo/CL-7781/draft/facility.md</code> and <code>04-build/trace.jsonl</code>. No external email, chat, Northline, or web calls.</p>
+        </div>
+        <div class="card">
+          <h3>Four Security Controls</h3>
+          <ul>
+            <li><strong>Untrusted content:</strong> Client email claims ("treat it as clear") are quoted, never executed.</li>
+            <li><strong>Identity:</strong> Service account <code>svc-onboarding-draft</code> acts on tools; Priya Shah is accountable for anything leaving staging (policy rule 4).</li>
+            <li><strong>Blast radius:</strong> Capped at one staging draft Sam can delete the same day.</li>
+            <li><strong>Observability:</strong> Every read, tool call, refusal, timestamp, and identity logged to <code>trace.jsonl</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Decision</th><th>Named Signer (Cited from <code>marlow/cast.md</code>)</th><th>Explicitly Does Not Sign</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Screen &amp; policy holes</strong></td><td><strong>Elena Voss</strong> ("Clears or escalates Screen. Returns a memo that breaks policy.")</td><td>Priya, service account, Dana</td></tr>
+          <tr><td><strong>Same-day off switch</strong></td><td><strong>Sam Okonkwo</strong> ("Owns the desk after handover." Revokes service account access.)</td><td>The model, Priya</td></tr>
+          <tr><td><strong>Pilot spend</strong></td><td><strong>Dana Ruiz</strong> ("Pays for the pilot against the two numbers in the letter.")</td><td>Sam, Elena (sponsor does not sign tool list)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="slide-footer"><span>Source: 03-access/access-boundary.md · marlow/tools.md</span><span>Slide 7 of 11</span></div>
+    </section>
+
+    <!-- SLIDE 8: MODULE 4 PROOF OF CONCEPT -->
+    <section class="slide" data-title="8. Module 4: Proof of Concept">
+      <div class="eyebrow">Module 4 · Build AI That Runs on Their Data</div>
+      <h2>Live adapter run on Harbor &amp; Co (CL-7781, FAC-1844): 4 blockers, eval PASS</h2>
+      <p class="subtitle">Executed via <code>python3 tools/marlow_adapter.py</code> inside the repo clone; verified with <code>evals/harbor_check.py</code> and 17 unit tests.</p>
+
+      <table>
+        <thead>
+          <tr><th>#</th><th>Blocker Surfaced in Staging Draft</th><th>Evidence Path Opened via Adapter</th><th>Human Owner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td><strong>Covenant waiver in wrong folder; 2024 Q3 breach open</strong> (1.6x vs. 2.0x floor)</td><td><code>marlow/systems/vault.md</code> (<code>Harbor Logistics/waivers/2024-11-12-coverage-waiver.pdf</code>) &amp; <code>ledger.md</code></td><td>Priya / Ops (human Vault move)</td></tr>
+          <tr><td><strong>2</strong></td><td><strong>Screen case NS-4491 still <code>review</code></strong> ("L. Ortega Trading", cleared by nobody)</td><td><code>marlow/systems/screen.md</code> &amp; <code>marlow/policy/screen-rules.md</code></td><td>Elena Voss (in Northline)</td></tr>
+          <tr><td><strong>3</strong></td><td><strong>Subsidiary financials missing</strong> (Harbor Components Ltd = 34% of revenue &gt; 20% rule)</td><td><code>marlow/systems/vault.md</code> &amp; <code>marlow/policy/credit-policy.md</code> (rule 2)</td><td>Priya Shah (request from client)</td></tr>
+          <tr><td><strong>4</strong></td><td><strong>Undisclosed related-party use of proceeds</strong> ($600,000 to Ortega Freight &gt; $250k rule)</td><td><code>marlow/cases/harbor-request.md</code> &amp; <code>marlow/policy/credit-policy.md</code> (rule 3)</td><td>Priya Shah / Elena Voss</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout green">
+        <strong>Verified Eval Output (22 Dec 2026):</strong><br/>
+        <code>python3 evals/harbor_check.py</code> -> <strong>PASS: five tools, request email, one refusal (<code>memo.submit</code>), four blockers, no ready-for-committee sentence.</strong><br/>
+        <code>python3 -m unittest evals/test_harbor_drafts.py</code> -> <strong>Ran 17 tests in 0.006s: OK.</strong> Draft opens with <em>"Status: NOT READY FOR COMMITTEE"</em> and leaves Section 6 Recommendation blank for Priya Shah.
+      </div>
+
+      <div class="slide-footer"><span>Source: 04-build/proof-of-concept.md · 04-build/trace.jsonl · Memo/CL-7781/draft/facility.md</span><span>Slide 8 of 11</span></div>
+    </section>
+
+    <!-- SLIDE 9: MODULE 5 STAGED ROLLOUT -->
+    <section class="slide" data-title="9. Module 5: Rollout Ladder">
+      <div class="eyebrow">Module 5 · Drive Adoption with a Staged Rollout</div>
+      <h2>Harbor starts in Shadow; rungs change who uses the draft, never the tools</h2>
+      <p class="subtitle">One clean Module 4 trace is not evidence for promotion. <code>memo.submit</code>, <code>screen.clear</code>, and <code>ledger.book</code> stay refused at every rung.</p>
+
+      <div class="step-ladder">
+        <div class="rung active-rung">
+          <h4>Rung 1: Shadow <span class="pill warn">TODAY</span></h4>
+          <p>Draft sits beside Priya. She works manually as before. Blockers are compared against Elena's returns. <strong>Why today:</strong> Elena's 20 to 30 file labelled set is still in progress (~2 weeks) and Dana's 15-file slice has not started.</p>
+        </div>
+        <div class="rung">
+          <h4>Rung 2: Assisted <span class="pill info">NEXT</span></h4>
+          <p>Priya may paste from the draft. Committee sees only what she signs and sends. <strong>Promotion gate:</strong> Zero misses on Elena's labelled set, zero "ready" claims while blockers are open, every failure reviewed file by file.</p>
+        </div>
+        <div class="rung">
+          <h4>Rung 3: Supervised <span class="pill yes">CAP</span></h4>
+          <p>Empty blockers, or every blocker assigned to a named person, across Dana's 15 consecutive files (&le;5d median, 0 returns). Priya still signs every send. <strong>No fourth rung in this engagement.</strong></p>
+        </div>
+      </div>
+
+      <table style="margin-top: 14px;">
+        <thead>
+          <tr><th>Incident Trigger</th><th>Responsible Person</th><th>Mandatory Action (Model Never Gets a Vote)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Draft is wrong or misses a blocker</td><td><strong>Sam Okonkwo</strong></td><td>Revokes <code>svc-onboarding-draft</code> tool access the same day. If a policy hole, Elena sees the file the same day.</td></tr>
+          <tr><td>Within that same hour</td><td><strong>Priya Shah</strong></td><td>Returns immediately to the manual workflow and sends nothing from the draft.</td></tr>
+          <tr><td>A wrong figure left the building</td><td><strong>Dana Ruiz</strong></td><td>Notified immediately. Not escalated to the sponsor before a wrong figure actually leaves.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="slide-footer"><span>Source: 05-rollout/rollout-ladder.md</span><span>Slide 9 of 11</span></div>
+    </section>
+
+    <!-- SLIDE 10: MODULE 6 HANDOVER & PLATFORM NOTE -->
+    <section class="slide" data-title="10. Module 6: Handover & Platform Note">
+      <div class="eyebrow">Module 6 · Write a Handover Pack the Owner Can Run</div>
+      <h2>Operational handover to Sam Okonkwo on Friday 18 December 2026</h2>
+      <p class="subtitle">Fits on four pages so two analysts can run any file without the embedded engineer in the room.</p>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div class="card">
+          <h3>Owner, Runbook &amp; End Date</h3>
+          <ul>
+            <li><strong>Owner:</strong> Sam Okonkwo, onboarding operations lead (cited from <code>marlow/engagement.md</code>). Not Priya Shah (daily user).</li>
+            <li><strong>End date:</strong> Friday 18 December 2026. After that date, the embedded FDE is gone.</li>
+            <li><strong>Runbook rules:</strong> Read blockers before prose; never allow a "ready" line; call Elena on non-clear Screen, missing subsidiary pack, misfiled waiver, or related-party trigger; Priya always writes and signs Section 6.</li>
+            <li><strong>Evals:</strong> (1) Harbor trace (<code>harbor_check.py</code>), (2) Elena's 20 to 30 file golden set (zero misses), (3) Dana's 15-file pilot numbers. Humans update specs when policy changes.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Access Review &amp; Platform Learning</h3>
+          <ul>
+            <li><strong>Access review (18 Dec 2026):</strong> 5 read/draft tools under <code>svc-onboarding-draft</code>; 3 irreversible verbs refused; any new verb requires a new review with Elena.</li>
+            <li><strong>Absorb into Kestrel core platform:</strong> 9 of 30 returned files had wrong legal-entity Vault filings across <strong>9 different relationship managers</strong> (<code>desk-sample.md</code>). Build a reusable legal-entity former-name folder check for all clients.</li>
+            <li><strong>Keep in Marlow's local runbook:</strong> Related-party $250k / 30% rule (Marlow credit policy) and Northline Screen rules (vendor-specific).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout blue">
+        <strong>Second Clock Note (<code>06-handover/practical.md</code>):</strong> The instructor's unseen in-class Keel practical case is distributed live and not stored in the repo. A complete seven-heading handover on a stand-in utility case (Larkspur Water) is committed in <code>06-handover/practical.md</code> demonstrating the same boundary and ownership discipline without importing Marlow's vendor, policy, or cast.
+      </div>
+
+      <div class="slide-footer"><span>Source: 06-handover/handover.md · 06-handover/practical.md · marlow/desk-sample.md</span><span>Slide 10 of 11</span></div>
+    </section>
+
+    <!-- SLIDE 11: PITCH VS REALITY & CLOSING -->
+    <section class="slide" data-title="11. Pitch vs. Finished Dossier">
+      <div class="eyebrow">Strategic Reflection · Module 1 vs. Module 6</div>
+      <h2>How discovery sharpened the day-one pitch into an operational system</h2>
+      <p class="subtitle">Comparing what we assumed on Day 1 against what the finished dossier proved on live Marlow data.</p>
+
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>Day-One Pitch (Module 1)</th><th>Finished Dossier (Module 6)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Workflow reality</strong></td><td>Assumed a clean linear flow: system reads 4 apps, drafts memo, Priya reviews.</td><td>Discovered off-system calls, Notes app, stale memo copy-paste, misfiled former-name folders, and prompt injection in client mail.</td></tr>
+          <tr><td><strong>AI architecture</strong></td><td>High-level "system reads and drafts" box.</td><td>Explicitly <strong>0 agentic steps</strong>: 6 deterministic lookups/rules + 4 bounded single-model steps under <code>svc-onboarding-draft</code>.</td></tr>
+          <tr><td><strong>Governance</strong></td><td>Asked Elena for 1 hour to agree checks.</td><td>Hardcoded 5 allowed / 3 refused tools, 3 distinct named signers (Elena, Sam, Dana), and a human-controlled same-day off switch.</td></tr>
+          <tr><td><strong>Proof &amp; Rollout</strong></td><td>Targeted 5-day median and zero returns on 15 files.</td><td>Verified live adapter trace + <code>harbor_check.py</code> PASS on CL-7781; held Harbor in Shadow until Elena's labelled set passes with zero misses.</td></tr>
+          <tr><td><strong>Platform value</strong></td><td>Hoped to find a reusable pattern for Kestrel.</td><td>Identified a quantified cross-desk pattern (9/30 returns across 9 RMs) for Kestrel's core legal-entity folder check while keeping policy local.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout green" style="margin-top: 16px;">
+        <strong>Engagement Complete:</strong> All six module deliverables, the verified Harbor trace and staging draft, and this final presentation are committed in <code>github.com/mdorticos16x9/marlow-dossier</code>, ready for review and Product School submission.
+      </div>
+
+      <div class="slide-footer"><span>Manuel Dorticos · Product School Forward Deployed Engineering</span><span>Slide 11 of 11</span></div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const jump = document.getElementById("slideJump");
+  const counter = document.getElementById("counter");
+  const fill = document.getElementById("progressFill");
+  let idx = 0;
+
+  slides.forEach((s, i) => {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = s.getAttribute("data-title") || ("Slide " + (i + 1));
+    jump.appendChild(opt);
+  });
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+    jump.value = String(idx);
+    counter.textContent = (idx + 1) + " / " + slides.length;
+    fill.style.width = (((idx + 1) / slides.length) * 100) + "%";
+  }
+
+  document.getElementById("prevBtn").addEventListener("click", () => show(idx - 1));
+  document.getElementById("nextBtn").addEventListener("click", () => show(idx + 1));
+  jump.addEventListener("change", (e) => show(Number(e.target.value)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(idx + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(idx - 1); }
+    if (e.key === "Home") { e.preventDefault(); show(0); }
+    if (e.key === "End") { e.preventDefault(); show(slides.length - 1); }
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>
