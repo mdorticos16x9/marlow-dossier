@@ -1,5 +1,3 @@
-> **Practice run (not graded), Dec 2026.** Worked example written by Tia: Teacher for Manuel Dorticos (already passed the course). Source: the practice-run Doc, 3 Dec 2026.
-
 # Rollout rung
 
 > Module 5 · Drive adoption with a staged rollout
@@ -15,14 +13,14 @@ Replace every blank. Commit this file with the message `Place Harbor on a rung.`
 ## Gate to the next rung
 
 - Next rung: **Assisted**. Priya may paste from the draft. Committee still sees only what she sends.
-- Gate: in Elena's returns. On Elena's labelled set of real past files, every blocker she labels appears in the draft, with zero misses, and no draft says ready or "noted" while a blocker is open. Every failure is reviewed file by file.
+- Gate: in Elena's returns. On Elena's labelled set of 20 to 30 real past files, every blocker she labels appears in the draft, with zero misses, and no draft says ready or "noted" while a blocker is open. Every failure is reviewed file by file.
 - Still refused: `memo.submit`, `screen.clear`, `ledger.book`. The draft still does not send, clear, book, move a Vault file, or write the recommendation. Drafting the recommendation would need a new agreement with Elena.
 
 ## Incident path
 
 | When | Who | Does |
 |---|---|---|
-| The draft is wrong | **Sam Okonkwo** | Turns it off the same day. The model does not get a vote. If the miss was a policy hole, Elena Voss sees the file the same day |
+| The draft is wrong | **Sam Okonkwo** | Turns it off the same day by revoking `svc-onboarding-draft` tool access. The model does not get a vote. If the miss was a policy hole, Elena Voss sees the file the same day |
 | That hour | **Priya Shah** | Returns to the manual file and sends nothing from the draft |
 | A wrong figure left the building | **Dana Ruiz** | She is told. Not before |
 
