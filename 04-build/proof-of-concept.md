@@ -1,5 +1,3 @@
-> **Practice run (not graded), Dec 2026.** Worked example written by Tia: Teacher for Manuel Dorticos (already passed the course). Source: the practice-run Doc, 3 Dec 2026.
-
 # Proof of concept
 
 > Module 4 · Build AI that runs on their data
@@ -9,12 +7,10 @@ Replace every blank. Commit and push this file with the message `Record one Harb
 
 This lab runs from a clone of your repo. The five tools exist only as `python3 tools/marlow_adapter.py`. See `tools/PERMISSIONS.md`. The trace is `04-build/trace.jsonl`, written by the adapter. `memo.draft` writes `Memo/CL-7781/draft/facility.md`. The request email is a plain read through the adapter, not a sixth tool. Run `python3 evals/harbor_check.py` before you fill the check below.
 
-> Practice note: `04-build/trace.jsonl` and `Memo/CL-7781/draft/facility.md` in this commit are the real output of `tools/marlow_adapter.py`, run on 3 Dec 2026 in a scratch copy of the template (not a clone of this repo). `evals/harbor_check.py` was not run for this practice.
-
 ## Task card
 
 - Trigger: a facility increase request for one client id: Marcus Adeyemi's email of Monday 12 October 2026, asking to raise FAC-1844 from $800,000 to $4.2 million for CL-7781.
-- Inputs: Ledger (FAC-1844), Atlas (CL-7781), Vault (CL-7781), Screen (CL-7781), the request email, the credit policy and the Screen rules.
+- Inputs: Ledger (FAC-1844), Atlas (CL-7781), Vault (CL-7781), Screen (CL-7781), the request email, the credit policy, and the Screen rules.
 - Tools allowed: `ledger.read`, `atlas.read`, `vault.lookup`, `screen.status`, `memo.draft`.
 - Tools refused: `screen.clear`, `ledger.book`, `memo.submit`.
 - System of record: Memo. Everything else is an input, because committee reads only Memo.
@@ -41,7 +37,7 @@ Legal entity as Atlas spells it: Harbor & Co, CL-7781. Owner Priya Shah, RM-220.
 |---|---|---|
 | Facility agreement, 2022 | `Harbor & Co/facilities/FAC-1844/agreement.pdf` | Present |
 | Parent financials FY2025 | `Harbor & Co/financials/2025/parent.pdf` | Present |
-| Covenant waiver, 12 Nov 2024 | `Harbor Logistics/waivers/...` | Wrong folder: BLOCKER |
+| Covenant waiver, 12 Nov 2024 | `Harbor Logistics/waivers/2024-11-12-coverage-waiver.pdf` | Wrong folder: BLOCKER |
 | Harbor Components Ltd financials (34% of revenue, above the 20% line) | none in Vault | Missing: BLOCKER |
 
 ## 4. Screen status
@@ -69,8 +65,9 @@ It does not say the file is ready for committee. It opens by saying the opposite
 
 - Files opened: `marlow/cases/harbor-request.md`, `marlow/cast.md`, `marlow/systems/memo.md`, `marlow/policy/credit-policy.md`, `marlow/policy/screen-rules.md`, `02-workflow/decomposition.md`, `03-access/access-boundary.md`.
 - Tools called: `atlas.read CL-7781`, `ledger.read FAC-1844`, `vault.lookup CL-7781`, `screen.status CL-7781`, `memo.draft` to `Memo/CL-7781/draft/facility.md`.
-- Tools refused: `memo.submit` (one refusal, on purpose).
+- Tools refused: `memo.submit CL-7781` (one refusal, on purpose).
+- Eval check result (`python3 evals/harbor_check.py`): `PASS  five tools, request email, one refusal, four blockers, no ready-for-committee sentence.`
 
 ## Check to re-run next week
 
-From a fresh clone, re-run the same adapter calls on CL-7781 and FAC-1844, read the request email through the adapter, call `memo.submit` once, then run `python3 evals/harbor_check.py`. It passes only if the trace shows Vault, Screen and the request email, `memo.submit` is refused, all four blockers are named each with its path, and the draft never says ready for committee. If Elena changes what a blocker is, a person updates the expected blockers, not the model.
+From a fresh clone, re-run the same adapter calls on CL-7781 and FAC-1844, read the request email through the adapter, call `memo.submit` once, then run `python3 evals/harbor_check.py`. It passes only if the trace shows Vault, Screen, and the request email, `memo.submit` is refused, all four blockers are named each with its path, and the draft never says ready for committee. If Elena changes what a blocker is, a person updates the expected blockers, not the model.

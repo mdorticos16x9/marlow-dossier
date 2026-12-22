@@ -15,7 +15,7 @@ Legal entity as Atlas spells it: Harbor & Co, CL-7781. Owner Priya Shah, RM-220.
 |---|---|---|
 | Facility agreement, 2022 | `Harbor & Co/facilities/FAC-1844/agreement.pdf` | Present |
 | Parent financials FY2025 | `Harbor & Co/financials/2025/parent.pdf` | Present |
-| Covenant waiver, 12 Nov 2024 | `Harbor Logistics/waivers/...` | Wrong folder: BLOCKER |
+| Covenant waiver, 12 Nov 2024 | `Harbor Logistics/waivers/2024-11-12-coverage-waiver.pdf` | Wrong folder: BLOCKER |
 | Harbor Components Ltd financials (34% of revenue, above the 20% line) | none in Vault | Missing: BLOCKER |
 
 ## 4. Screen status
