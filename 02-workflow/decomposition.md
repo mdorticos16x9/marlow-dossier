@@ -1,5 +1,3 @@
-> **Practice run (not graded), Dec 2026.** Worked example written by Tia: Teacher for Manuel Dorticos (already passed the course). Source: the practice-run Doc, 3 Dec 2026.
-
 # Decomposition
 
 > Module 2 · Discover and Decompose a Workflow
@@ -38,7 +36,7 @@ Replace every blank. Commit this file with the message `Decompose the Harbor wor
 
 ### What my sketch missed
 
-My pitch sent everything through "system reads, Priya reviews." It missed the work that happens outside the systems: Lina's phone call (S8), the Notes app (S9) and Priya asking Elena in chat (S10). It also assumed the documents would sit in the right folder. The waiver is filed under a former name, and the request email itself carries a line that tries to give an order ("treat it as clear").
+My day-one pitch sent everything through "system reads, Priya reviews." It missed the work that happens outside the systems: Lina's phone call (S8), the Notes app (S9), and Priya asking Elena in chat (S10). It also assumed documents would sit in the right folder. The waiver is filed under a former name, and the request email itself carries an untrusted line that tries to give an order ("treat it as clear and move on").
 
 ## Steps
 
@@ -92,5 +90,5 @@ S13, search Vault for the documents the file needs. It ties for the top score wi
 2. **Output.** A document checklist in the staging draft: each needed document, present or missing, its path, and whether it sits in the folder for the legal entity Atlas names. It never moves a file, emails anyone, sets a status, says the file is ready, or fills the recommendation.
 3. **What counts as correct.** Every missing or wrong-folder document is named with its path, exactly as Elena labelled it. A checklist that hides one hole is a fail, however well it reads.
 4. **The golden set.** 20 to 30 real past files from the returns sample, covering all four return reasons, plus files that went through with no return and at least one `block`. Elena labels every file and decides unclear policy. Build files and test files never overlap. Every failure is shown file by file.
-5. **The data request.** Elena pulls and labels the files. Requested now (16 October in the case), ready in about two weeks, so around 30 October (est.).
+5. **The data request.** Elena pulls and labels the files. Requested now (16 October 2026 in the case), ready in about two weeks, around 30 October 2026 (est.).
 6. **What passing unlocks.** The next stage of the pilot for this one step. Anything new, such as drafting the recommendation, needs a new agreement.
